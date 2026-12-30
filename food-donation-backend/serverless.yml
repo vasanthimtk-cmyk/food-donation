@@ -1,0 +1,67 @@
+service: food-donation-backend
+
+
+provider:
+  name: aws
+  runtime: python3.10
+  region: ap-south-1
+  environment:
+    MONGO_URI: "mongodb+srv://vasanthimtk_db_user:J7Mdty8GS2tYPPgf@fooddonationcluster.smpptsa.mongodb.net/food_donation_db?retryWrites=true&w=majority"
+    JWT_SECRET: "a9f8e7d6c5b4a3f2e1d0z9y85u4admin"
+
+functions:
+
+  register:
+    handler: src/handlers/auth_handler.register_handler
+    events:
+      - http:
+          path: register
+          method: post
+          cors: true
+
+  login:
+    handler: src/handlers/auth_handler.login_handler
+    events:
+      - http:
+          path: login
+          method: post
+          cors: true
+
+  addDonation:
+    handler: src/handlers/donation_handler.add_donation_handler
+    events:
+      - http:
+          path: donation
+          method: post
+          cors: true
+
+  viewDonations:
+    handler: src/handlers/donation_handler.view_donation_handler
+    events:
+      - http:
+          path: donations
+          method: get
+          cors: true
+          
+  acceptDonation:
+    handler: src/handlers/donation_handler.accept_donation_handler
+    events:
+      - http:
+          path: donations/{id}/accept
+          method: put
+          cors: true
+
+  acceptedDonations:
+    handler: src/handlers/donation_handler.accepted_donations_handler
+    events:
+      - http:
+          path: donations/accepted
+          method: get
+          cors: true
+plugins:
+  - serverless-python-requirements
+  - serverless-offline
+
+custom:
+  pythonRequirements:
+    dockerizePip: false

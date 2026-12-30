@@ -1,0 +1,4 @@
+pymongo[srv]
+bcrypt
+pyjwt
+python-dotenv

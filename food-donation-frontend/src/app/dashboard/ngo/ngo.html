@@ -1,0 +1,128 @@
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>🤝 NGO Panel</h3>
+
+    <button
+      class="menu-btn"
+      [class.active]="selectedMenu==='available'"
+      (click)="selectedMenu='available'">
+      Available Donations
+    </button>
+
+ <button
+  class="menu-btn"
+  [class.active]="selectedMenu==='history'"
+  (click)="selectedMenu='history'; loadAcceptedDonations()">
+  Accepted History
+</button>
+
+    <div class="logout-section">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h2 class="welcome">Welcome NGO 👋</h2>
+
+    <!-- DASHBOARD -->
+    <div *ngIf="selectedMenu==='available'" class="card-grid">
+
+      <div class="info-card">
+        <h4>Total Available</h4>
+        <p>{{ totalAvailable }}</p>
+      </div>
+
+      <div class="info-card">
+        <h4>Total Food</h4>
+        <p>{{ totalQuantity }} Kg</p>
+      </div>
+
+      <div class="info-card">
+        <h4>People Feedable</h4>
+        <p>{{ peopleServed }}</p>
+      </div>
+
+    </div>
+
+    <!-- AVAILABLE -->
+    <div *ngIf="selectedMenu==='available'" class="table-section">
+
+      <h3>Available Donations</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Food</th>
+            <th>Qty</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let d of availableDonations">
+
+            <td>{{ d.food_type }}</td>
+            <td>{{ d.quantity }}</td>
+            <td>{{ d.location }}</td>
+
+            <td>
+              <span class="badge pending">
+                {{ d.status }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="accept-btn"
+                (click)="acceptDonation(d._id)">
+                Accept
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HISTORY -->
+    <div *ngIf="selectedMenu==='history'" class="table-section">
+
+      <h3>Accepted Donations</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Food</th>
+            <th>Qty</th>
+            <th>Location</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let d of historyDonations">
+
+            <td>{{ d.food_type }}</td>
+            <td>{{ d.quantity }}</td>
+            <td>{{ d.location }}</td>
+
+            <td>
+              <span class="badge accepted">
+                Accepted
+              </span>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+</div>

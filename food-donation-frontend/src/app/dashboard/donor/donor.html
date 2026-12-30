@@ -1,0 +1,113 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>🍽 Donor Panel</h3>
+
+    <button 
+      class="menu-btn" 
+      [class.active]="selectedMenu==='dashboard'"
+      (click)="selectedMenu='dashboard'">
+      Dashboard
+    </button>
+
+    <button 
+      class="menu-btn"
+      [class.active]="selectedMenu==='add'"
+      (click)="selectedMenu='add'">
+      Add Donation
+    </button>
+
+    <button 
+      class="menu-btn"
+      [class.active]="selectedMenu==='list'"
+      (click)="selectedMenu='list'">
+      My Donations
+    </button>
+
+    <div class="logout-section">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- ================= DASHBOARD ================= -->
+    <div *ngIf="selectedMenu==='dashboard'">
+
+      <h2 class="welcome">Welcome Back 👋</h2>
+<div class="card-grid">
+
+  <div class="info-card">
+    <h4>Total Donations</h4>
+    <p>{{ totalDonations }}</p>
+  </div>
+
+  <div class="info-card">
+    <h4>Total Food Shared</h4>
+    <p>{{ totalQuantity }} Kg</p>
+  </div>
+
+  <div class="info-card">
+    <h4>People Served</h4>
+    <p>{{ peopleServed }}</p>
+  </div>
+
+</div>
+
+    </div>
+
+    <!-- ================= ADD DONATION ================= -->
+    <div *ngIf="selectedMenu==='add'" class="form-section">
+      <h3>Add New Donation</h3>
+
+      <div class="form-grid">
+        <input type="text" placeholder="Food Item"
+          [(ngModel)]="food_type">
+
+        <input type="text" placeholder="Quantity (KG)"
+          [(ngModel)]="quantity">
+
+        <input type="text" placeholder="Location"
+          [(ngModel)]="location">
+
+        <button (click)="addDonation()">Submit Donation</button>
+      </div>
+    </div>
+
+    <!-- ================= MY DONATIONS ================= -->
+    <div *ngIf="selectedMenu==='list'" class="table-section">
+      <h3>My Donations</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Food Item</th>
+            <th>Quantity</th>
+            <th>Location</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let d of donations">
+            <td>{{d.food_type}}</td>
+            <td>{{d.quantity}}</td>
+            <td>{{d.location}}</td>
+            <td>
+  <span
+    [ngClass]="{
+      'pending': d.status==='Pending',
+      'accepted': d.status==='Accepted'
+    }">
+    {{d.status}}
+  </span>
+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

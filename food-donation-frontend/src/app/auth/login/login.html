@@ -1,0 +1,28 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <h2>🍱 Food Donation</h2>
+    <p class="subtitle">Helping Reduce Food Waste</p>
+
+    <input type="email"
+           class="form-control"
+           placeholder="Enter Email"
+           [(ngModel)]="email">
+
+    <input type="password"
+           class="form-control"
+           placeholder="Enter Password"
+           [(ngModel)]="password">
+
+    <button class="btn login-btn"
+            (click)="login()">
+      Login
+    </button>
+
+    <p class="register-text">
+      Don't have an account?
+      <a routerLink="/register">Register</a>
+    </p>
+
+  </div>
+</div>
